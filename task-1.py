@@ -1,6 +1,6 @@
 def find_min_max(arr):
     if not arr:
-        raise ValueError("Array cannot be empty")
+        raise ValueError("Масив не може бути порожнім")
     
     def _find_min_max(low, high):
         if low == high:
@@ -18,7 +18,36 @@ def find_min_max(arr):
     return _find_min_max(0, len(arr) - 1)
 
 
+def test_find_min_max():
+    test1 = [3, 1, 4, 1, 5, 9, 2, 6]
+    min_val, max_val = find_min_max(test1)
+    print(f"Тест 1 (звичайний масив): Масив {test1} -> Мінімум: {min_val}, Максимум: {max_val}")
+    assert min_val == 1 and max_val == 9
+
+    test2 = [42]
+    min_val, max_val = find_min_max(test2)
+    print(f"Тест 2 (один елемент): Масив {test2} -> Мінімум: {min_val}, Максимум: {max_val}")
+    assert min_val == 42 and max_val == 42
+
+    test3 = [7, 3]
+    min_val, max_val = find_min_max(test3)
+    print(f"Тест 3 (два елементи): Масив {test3} -> Мінімум: {min_val}, Максимум: {max_val}")
+    assert min_val == 3 and max_val == 7
+
+    test4 = [-5, -1, -10, 0]
+    min_val, max_val = find_min_max(test4)
+    print(f"Тест 4 (від'ємні числа): Масив {test4} -> Мінімум: {min_val}, Максимум: {max_val}")
+    assert min_val == -10 and max_val == 0
+
+    try:
+        find_min_max([])
+        print("Тест 5 (порожній масив): Помилка не була викликана!")
+        assert False
+    except ValueError as e:
+        print(f"Тест 5 (порожній масив): Правильно викликано помилку: {e}")
+
+    print("Всі тести пройдено успішно!")
+
+
 if __name__ == "__main__":
-    test_array = [3, 1, 4, 1, 5, 9, 2, 6]
-    min_val, max_val = find_min_max(test_array)
-    print(f"For test array {test_array}: Minimum: {min_val}, Maximum: {max_val}")
+    test_find_min_max()
